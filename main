@@ -1,0 +1,48 @@
+"""
+Угадай число — простая консольная игра.
+
+Автор: OverGud
+"""
+
+import random
+
+
+def ask_int(prompt: str) -> int:
+    """Спрашивает у игрока число, пока он не введёт корректное."""
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Нужно ввести целое число, попробуй ещё раз.")
+
+
+def play(low: int = 1, high: int = 100, max_attempts: int = 7) -> None:
+    secret = random.randint(low, high)
+    print(f"Я загадал число от {low} до {high}. У тебя {max_attempts} попыток.")
+
+    for attempt in range(1, max_attempts + 1):
+        guess = ask_int(f"Попытка {attempt}/{max_attempts}: ")
+
+        if guess < secret:
+            print("Больше!")
+        elif guess > secret:
+            print("Меньше!")
+        else:
+            print(f"Верно! Ты угадал за {attempt} поп.")
+            return
+
+    print(f"Попытки закончились. Я загадал {secret}.")
+
+
+def main() -> None:
+    print("=== Угадай число | by OverGud ===")
+    while True:
+        play()
+        again = input("Сыграем ещё? (д/н): ").strip().lower()
+        if again not in ("д", "да", "y", "yes"):
+            print("Спасибо за игру!")
+            break
+
+
+if __name__ == "__main__":
+    main()
